@@ -72,7 +72,7 @@ Titles are set in Sora Bold, body text in Work Sans. The palette was defined for
 ` in the title.
 - Output was verified by rendering with LibreOffice. It has not been tested in PowerPoint, Keynote or Google Slides.
 - Icons are a fixed set of nine (`bulb`, `chart`, `briefcase`, `star`, `gear`, `user`, `check`, `search`, `heart`) drawn with Pillow.
-- Labels the generator writes itself ("Indice", "Grazie!", "[Immagine: ...]") are in Italian; they can be overridden with `title` fields or changed in the script.
+- Labels the generator writes itself ("Contents", "Thank you!", "[Image: ...]", "[Chart placeholder: ...]") are in English; the first two can be replaced with the slide's `title` field, in any language.
 
 ## Use as a Claude skill
 

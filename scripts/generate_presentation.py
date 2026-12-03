@@ -385,7 +385,7 @@ class Deck:
         accent = self.next_accent()
         slide = self.new_slide()
         self.chrome(slide, accent)
-        self.header(slide, s.get("title", "Indice"), s.get("eyebrow"), s.get("subtitle"))
+        self.header(slide, s.get("title", "Contents"), s.get("eyebrow"), s.get("subtitle"))
         colw = (CW - 0.5) / 2
         for i, sec in enumerate(sections):
             if isinstance(sec, str):
@@ -422,10 +422,11 @@ class Deck:
         size = fit_size(longest, w - 0.8, CONTENT_H - 0.7, 20, 12, spacing=1.25)
         need = est_lines(longest, size, w - 0.8, False, False) * size * 1.25 / 72 + 0.7
         h = max(1.8, min(CONTENT_H, need))
+        y = CONTENT_TOP + (CONTENT_H - h) / 2    # short text: centre the card, no empty band below
         for i, col in enumerate(cols):
             x = M + i * (w + 0.3)
-            self.card(slide, x, CONTENT_TOP, w, h)
-            text(slide, x + 0.4, CONTENT_TOP + 0.35, w - 0.8, h - 0.7, col, size, "gray")
+            self.card(slide, x, y, w, h)
+            text(slide, x + 0.4, y + 0.35, w - 0.8, h - 0.7, col, size, "gray")
         return slide
 
     def list_(self, s):
@@ -551,7 +552,7 @@ class Deck:
     def chart(self, s):
         slide, accent = self.standard(s, "chart")
         rect(slide, M, CONTENT_TOP, CW, CONTENT_H, "gray_light", radius=0.12)
-        text(slide, M, CONTENT_TOP, CW, CONTENT_H, "[Grafico: segnaposto, nessuna libreria grafici collegata]",
+        text(slide, M, CONTENT_TOP, CW, CONTENT_H, "[Chart placeholder: no charting library connected]",
              16, "gray", align="c", anchor="m")
         return slide
 
@@ -604,7 +605,7 @@ class Deck:
                 self.warn(f"image '{path}' not found, using placeholder")
         if not placed:
             rect(slide, img_x, top, img_w, h, accent, radius=0.15)
-            text(slide, img_x, top, img_w, h, "[Immagine: " + (s.get("image_alt") or "da inserire") + "]", 16,
+            text(slide, img_x, top, img_w, h, "[Image: " + (s.get("image_alt") or "to be added") + "]", 16,
                  on_color(accent), align="c", anchor="m")
         title = req(s, "title", "split")
         t_size = fit_size(title, txt_w, 1.5, 30, 20, True, True, 1.1)
@@ -666,7 +667,7 @@ class Deck:
     def closing(self, s):
         slide = self.new_slide()
         self.mark(slide, "blu")
-        text(slide, M, 1.8, 7.6, 2.0, s.get("title", "Grazie!"), 66, "ink", FONT_TITLE, bold=True,
+        text(slide, M, 1.8, 7.6, 2.0, s.get("title", "Thank you!"), 66, "ink", FONT_TITLE, bold=True,
              anchor="b", min_size=36)
         y = 4.2
         for key in ("email", "phone", "website"):

@@ -49,9 +49,9 @@ All types accept an optional `"notes"` string (speaker notes). Most content type
 |---|---|---|
 | `cover` | `title`, `subtitle` | long titles split into two lines, never leaving one word alone or ending line one on a short word like "to" or "of"; put `
 ` in the title to choose the break yourself; very long ones wrap to 3 lines at 28 pt |
-| `toc` | `title` (default "Indice"), `sections`: `{number, title, description}` or plain strings | 1 to 6 |
+| `toc` | `title` (default "Contents"), `sections`: `{number, title, description}` or plain strings | 1 to 6 |
 | `section` | `number`, `title`, `subtitle` | full-bleed, accent colour cycles |
-| `body` | `title`, `content` (string, or list of 2 strings for two columns) | card height follows the text |
+| `body` | `title`, `content` (string, or list of 2 strings for two columns) | card height follows the text and is centred vertically |
 | `list` | `title`, `items`: strings | 1 to 4 |
 | `cards` | `title`, `items`: `{title, description, icon}` | 2 to 4; if one card has an icon, every card reserves the icon row |
 | `grid_5` (alias `icons`) | `title`, `items`: `{title, description, icon}` | 1 to 8, 4 per row |
@@ -63,7 +63,7 @@ All types accept an optional `"notes"` string (speaker notes). Most content type
 | `split` | `title`, `content`, `image`, `image_alt`, `image_side` (`left` or `right`) | without `image` a flat accent placeholder is drawn; a missing file warns and falls back to the placeholder |
 | `stats` | `title`, `items`: `{value, caption}` | 1 to 4; blocks cycle Blu, Oro, Corallo |
 | `process` | `title`, `items`: `{title, description, icon}` | 1 to 5; default icons are used when none is given |
-| `closing` | `title` (default "Grazie!"), `contact`: `{email, phone, website}` | |
+| `closing` | `title` (default "Thank you!"), `contact`: `{email, phone, website}` | |
 
 A complete example with every type is in `examples/demo.json`.
 
