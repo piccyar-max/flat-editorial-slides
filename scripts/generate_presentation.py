@@ -9,6 +9,7 @@ The design system (palette, fonts, accent rules) is defined once, below, and
 enforced in code. See README.md for the rules and SKILL.md for the slide types.
 """
 
+from datetime import datetime
 import json
 import math
 import sys
@@ -307,8 +308,11 @@ class Deck:
         self.prs = Presentation()
         self.prs.slide_width, self.prs.slide_height = SLIDE_W, SLIDE_H
         self.prs.core_properties.title = title
-        if author:
-            self.prs.core_properties.author = author
+        # python-pptx's default template carries its own author metadata: reset it
+        props = self.prs.core_properties
+        props.author = author or ""
+        props.last_modified_by = author or ""
+        props.created = props.modified = datetime.now()
         self.n = 0
         self.accent_i = 0
         self.quote_i = 0
