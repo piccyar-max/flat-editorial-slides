@@ -1,0 +1,65 @@
+{
+  "presentation_title": "Presentazione aziendale: esempio",
+  "author": "Autore di esempio",
+  "slides": [
+    {"type": "cover", "title": "Strategia digitale 2027", "subtitle": "Obiettivi, processo e risultati attesi"},
+    {"type": "toc", "title": "Indice", "sections": [
+      {"number": "01", "title": "Contesto", "description": "Dove siamo oggi"},
+      {"number": "02", "title": "Obiettivi", "description": "Cosa vogliamo ottenere"},
+      {"number": "03", "title": "Metodo", "description": "Come lavoriamo"},
+      {"number": "04", "title": "Piano", "description": "Tempi e fasi"},
+      {"number": "05", "title": "Risultati", "description": "Numeri attesi"},
+      {"number": "06", "title": "Prossimi passi", "description": "Cosa succede dopo"}
+    ]},
+    {"type": "section", "number": "01", "title": "Contesto", "subtitle": "Il punto di partenza"},
+    {"type": "body", "eyebrow": "Sintesi", "title": "Una situazione chiara", "content": "Questo testo di esempio occupa una sola colonna. Serve a verificare che il paragrafo vada a capo correttamente e che la dimensione del carattere resti leggibile anche con più righe.", "notes": "Le note del relatore sono opzionali: qui si vede come compaiono."},
+    {"type": "body", "title": "Due colonne a confronto", "content": ["Colonna sinistra: punti di forza dell'attuale organizzazione, descritti in modo discorsivo.", "Colonna destra: aree da migliorare, con lo stesso peso visivo della colonna sinistra."]},
+    {"type": "list", "title": "Quattro priorità", "subtitle": "In ordine di impatto", "items": ["Semplificare il percorso di acquisto", "Unificare i dati dei clienti in un unico archivio", "Automatizzare i report settimanali", "Formare il team sui nuovi strumenti"]},
+    {"type": "cards", "title": "Tre aree di lavoro", "items": [
+      {"title": "Strategia", "description": "Definire obiettivi misurabili e priorità condivise con il team.", "icon": "bulb"},
+      {"title": "Processo", "description": "Descrivere i passaggi e assegnare una responsabilità a ciascuno.", "icon": "gear"},
+      {"title": "Misura", "description": "Scegliere pochi indicatori e controllarli ogni settimana.", "icon": "chart"}
+    ]},
+    {"type": "grid_5", "title": "Strumenti e competenze", "items": [
+      {"title": "Analisi", "description": "Lettura dei dati", "icon": "search"},
+      {"title": "Contenuti", "description": "Testi e immagini", "icon": "star"},
+      {"title": "Persone", "description": "Gestione del team", "icon": "user"},
+      {"title": "Qualità", "description": "Controlli prima del rilascio", "icon": "check"},
+      {"title": "Clienti", "description": "Ascolto e supporto", "icon": "heart"},
+      {"title": "Business", "description": "Obiettivi e budget", "icon": "briefcase"}
+    ]},
+    {"type": "quote", "quote": "Un sistema semplice che tutti rispettano vale più di uno perfetto che nessuno usa.", "attribution": "Frase di esempio"},
+    {"type": "timeline", "title": "Calendario", "events": [
+      {"label": "Gennaio", "description": "Analisi della situazione di partenza"},
+      {"label": "Marzo", "description": "Prima versione del nuovo processo"},
+      {"label": "Giugno", "description": "Verifica dei risultati intermedi"},
+      {"label": "Settembre", "description": "Estensione a tutto il team"}
+    ]},
+    {"type": "table", "title": "Confronto tra le opzioni", "subtitle": "Valutazione sintetica", "headers": ["Opzione", "Costo", "Tempi", "Rischio"], "rows": [
+      ["A. Interna", "Basso", "6 mesi", "Medio"],
+      ["B. Con fornitore", "Alto", "3 mesi", "Basso"],
+      ["C. Mista", "Medio", "4 mesi", "Basso"]
+    ]},
+    {"type": "chart", "title": "Andamento dei risultati", "subtitle": "Segnaposto: il grafico va inserito a mano"},
+    {"type": "roadmap", "title": "Roadmap", "phases": [
+      {"phase": "Fase 1", "label": "Analisi", "description": "Raccolta dei dati e interviste", "icon": "search"},
+      {"phase": "Fase 2", "label": "Progetto", "description": "Scelta delle soluzioni", "icon": "bulb"},
+      {"phase": "Fase 3", "label": "Rilascio", "description": "Messa in uso e formazione", "icon": "gear"},
+      {"phase": "Fase 4", "label": "Verifica", "description": "Controllo dei risultati", "icon": "check"}
+    ]},
+    {"type": "split", "title": "Testo e immagine", "content": "Senza un'immagine il riquadro mostra un segnaposto a tinta unita. Con un file indicato nel campo image, l'immagine viene ritagliata per riempire il riquadro.", "image_side": "left", "image_alt": "foto del team"},
+    {"type": "stats", "title": "Numeri chiave", "items": [
+      {"value": "3", "caption": "aree di lavoro"},
+      {"value": "12", "caption": "mesi di piano"},
+      {"value": "4", "caption": "fasi di rilascio"},
+      {"value": "1", "caption": "responsabile per fase"}
+    ]},
+    {"type": "process", "title": "Come lavoriamo", "items": [
+      {"title": "Ascolto", "description": "Raccogliamo richieste e vincoli", "icon": "search"},
+      {"title": "Idea", "description": "Proponiamo due o tre soluzioni", "icon": "bulb"},
+      {"title": "Costruzione", "description": "Realizziamo la soluzione scelta", "icon": "gear"},
+      {"title": "Controllo", "description": "Verifichiamo prima della consegna", "icon": "check"}
+    ]},
+    {"type": "closing", "title": "Grazie!", "contact": {"email": "nome@esempio.it", "phone": "+39 000 000 0000", "website": "www.esempio.it"}}
+  ]
+}
