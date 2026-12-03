@@ -68,7 +68,8 @@ Titles are set in Sora Bold, body text in Work Sans. The palette was defined for
 
 - The `chart` slide is a labelled placeholder box. There is no charting library; it does not plot data.
 - Slides are built from plain shapes and text boxes, not PowerPoint slide masters or layout placeholders. Editing works shape by shape, and outline view and screen-reader structure are minimal.
-- Text fitting uses a character-count estimate, not real font metrics. Very long text can still look cramped or overflow: render the deck and check every slide. A very long cover title wraps to three lines at 28 pt.
+- Text fitting uses a character-count estimate, not real font metrics. Very long text can still look cramped or overflow: render the deck and check every slide. A very long cover title wraps to three lines at 28 pt. The cover splits a title so no word is left alone on a line; to choose the break yourself, put `
+` in the title.
 - Output was verified by rendering with LibreOffice. It has not been tested in PowerPoint, Keynote or Google Slides.
 - Icons are a fixed set of nine (`bulb`, `chart`, `briefcase`, `star`, `gear`, `user`, `check`, `search`, `heart`) drawn with Pillow.
 - Labels the generator writes itself ("Indice", "Grazie!", "[Immagine: ...]") are in Italian; they can be overridden with `title` fields or changed in the script.

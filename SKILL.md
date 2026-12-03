@@ -43,11 +43,12 @@ Each content slide has a small corner mark (top-left) and a page-number badge (b
 
 ## Slide types
 
-All types accept an optional `"notes"` string (speaker notes). Most content types accept `"eyebrow"` and `"subtitle"`. Item limits are enforced.
+All types accept an optional `"notes"` string (speaker notes). Most content types accept `"eyebrow"` and `"subtitle"`. Item limits are enforced. In rows of cards (cards, grid_5, process, roadmap, timeline) all titles share one font size, and so do all descriptions: one long label shrinks the row, it never stands out smaller.
 
 | type | fields | limits |
 |---|---|---|
-| `cover` | `title`, `subtitle` | long titles split into two asymmetric lines; very long ones wrap to 3 lines at 28 pt |
+| `cover` | `title`, `subtitle` | long titles split into two lines, never leaving one word alone or ending line one on a short word like "to" or "of"; put `
+` in the title to choose the break yourself; very long ones wrap to 3 lines at 28 pt |
 | `toc` | `title` (default "Indice"), `sections`: `{number, title, description}` or plain strings | 1 to 6 |
 | `section` | `number`, `title`, `subtitle` | full-bleed, accent colour cycles |
 | `body` | `title`, `content` (string, or list of 2 strings for two columns) | card height follows the text |

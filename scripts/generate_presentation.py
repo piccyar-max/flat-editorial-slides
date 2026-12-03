@@ -248,18 +248,39 @@ def icon_chip(slide, x, y, size, accent, icon, warn):
         warn(f"unknown icon '{icon}' (valid: {', '.join(ICON_NAMES)}), rendering an empty chip")
 
 
+def shared_size(texts, width_in, height_in, max_pt, min_pt, bold=False, title_font=False, spacing=1.2):
+    """One font size for a set of sibling boxes: the largest size at which every text fits.
+
+    Used for titles and descriptions in rows of cards, so a single long label shrinks
+    the whole row instead of standing out at a smaller size.
+    """
+    return min((fit_size(t, width_in, height_in, max_pt, min_pt, bold, title_font, spacing)
+                for t in texts if t), default=max_pt)
+
+
 def split_title(title: str):
-    """Split a long cover title into two asymmetric lines (first shorter)."""
+    """Split a long cover title into two lines, first slightly shorter when possible.
+
+    A line made of a single word is never produced (unless the title has only two words),
+    so a title like "How companies integrate AI" breaks as "How companies / integrate AI".
+    """
+    if "\n" in title:                         # the author chose the break: keep it
+        return [line.strip() for line in title.split("\n") if line.strip()]
     words = title.split()
     if len(title) <= 22 or len(words) < 2:
         return [title]
-    best, best_gap = None, None
+    best, best_score = None, None
     for i in range(1, len(words)):
         a, b = " ".join(words[:i]), " ".join(words[i:])
-        if len(a) < len(b):
-            gap = abs(len(a) - 0.42 * len(title))
-            if best_gap is None or gap < best_gap:
-                best, best_gap = [a, b], gap
+        if len(words) > 2 and (i == 1 or i == len(words) - 1):
+            continue                          # no orphan word on either line
+        score = abs(len(a) - 0.45 * len(title))
+        if len(a) > len(b):
+            score += 2                        # prefer a shorter first line, but not at any cost
+        if len(words[i - 1]) <= 3 and words[i - 1].islower():
+            score += 8                        # don't end line one on "to", "of", "per", "il"...
+        if best_score is None or score < best_score:
+            best, best_score = [a, b], score
     return best or [title]
 
 
@@ -428,6 +449,10 @@ class Deck:
         n = len(items)
         w = (CW - (n - 1) * 0.3) / n
         any_icon = any(it.get("icon") for it in items)
+        y0 = CONTENT_TOP + 0.4 + (0.95 if any_icon else 0)
+        t_size = shared_size([it.get("title", "") for it in items], w - 0.6, 0.8, 20, 13, True, True, 1.1)
+        d_size = shared_size([it.get("description", "") for it in items], w - 0.6,
+                             CONTENT_TOP + CONTENT_H - (y0 + 0.9) - 0.3, 15, 11, spacing=1.2)
         for i, it in enumerate(items):
             x = M + i * (w + 0.3)
             self.card(slide, x, CONTENT_TOP, w, CONTENT_H)
@@ -437,11 +462,11 @@ class Deck:
                 if it.get("icon"):
                     icon_chip(slide, x + 0.3, y, 0.7, accent, it["icon"], self.warn)
                 y += 0.95
-            text(slide, x + 0.3, y, w - 0.6, 0.8, it.get("title", ""), 20, "ink", FONT_TITLE, bold=True,
-                 min_size=13, spacing=1.05)
+            text(slide, x + 0.3, y, w - 0.6, 0.8, it.get("title", ""), t_size, "ink", FONT_TITLE, bold=True,
+                 spacing=1.05)
             ty = y + 0.9
             text(slide, x + 0.3, ty, w - 0.6, CONTENT_TOP + CONTENT_H - ty - 0.3, it.get("description", ""),
-                 15, "gray", min_size=11)
+                 d_size, "gray")
         return slide
 
     def grid_5(self, s):
@@ -450,14 +475,16 @@ class Deck:
         slide, accent = self.standard(s, "grid_5")
         cols, gap, ch = 4, 0.25, 1.87
         w = (CW - (cols - 1) * gap) / cols
+        t_size = shared_size([it.get("title", "") for it in items], w - 0.44, 0.35, 15, 11, True, True, 1.2)
+        d_size = shared_size([it.get("description", "") for it in items], w - 0.44, ch - 1.4, 12, 10)
         for i, it in enumerate(items):
             x = M + (i % cols) * (w + gap)
             y = CONTENT_TOP + (i // cols) * (ch + gap)
             self.card(slide, x, y, w, ch)
             icon_chip(slide, x + 0.22, y + 0.22, 0.55, accent, it.get("icon"), self.warn)
-            text(slide, x + 0.22, y + 0.9, w - 0.44, 0.35, it.get("title", ""), 15, "ink", FONT_TITLE,
-                 bold=True, min_size=11)
-            text(slide, x + 0.22, y + 1.27, w - 0.44, ch - 1.4, it.get("description", ""), 12, "gray", min_size=10)
+            text(slide, x + 0.22, y + 0.9, w - 0.44, 0.35, it.get("title", ""), t_size, "ink", FONT_TITLE,
+                 bold=True)
+            text(slide, x + 0.22, y + 1.27, w - 0.44, ch - 1.4, it.get("description", ""), d_size, "gray")
         return slide
 
     def quote(self, s):
@@ -479,12 +506,14 @@ class Deck:
         n = len(events)
         colw = CW / n
         rect(slide, M, 3.575, CW, 0.015, "gray")
+        t_size = shared_size([ev.get("label", "") for ev in events], colw - 0.3, 0.8, 18, 12, True, True, 1.1)
+        d_size = shared_size([ev.get("description", "") for ev in events], colw - 0.3, 1.6, 14, 10)
         for i, ev in enumerate(events):
             x = M + i * colw
             rect(slide, x, 3.37, 0.42, 0.42, accent, shape=MSO_SHAPE.OVAL)
-            text(slide, x, 4.1, colw - 0.3, 0.8, ev.get("label", ""), 18, "ink", FONT_TITLE, bold=True,
-                 min_size=12, spacing=1.05)
-            text(slide, x, 5.0, colw - 0.3, 1.6, ev.get("description", ""), 14, "gray", min_size=10)
+            text(slide, x, 4.1, colw - 0.3, 0.8, ev.get("label", ""), t_size, "ink", FONT_TITLE, bold=True,
+                 spacing=1.05)
+            text(slide, x, 5.0, colw - 0.3, 1.6, ev.get("description", ""), d_size, "gray")
         return slide
 
     def table(self, s):
@@ -533,13 +562,15 @@ class Deck:
         n = len(phases)
         colw = CW / n
         rect(slide, M, 3.595, CW, 0.015, "gray")
+        t_size = shared_size([ph.get("label", "") for ph in phases], colw - 0.3, 0.7, 18, 12, True, True, 1.1)
+        d_size = shared_size([ph.get("description", "") for ph in phases], colw - 0.3, 1.5, 14, 10)
         for i, ph in enumerate(phases):
             x = M + i * colw
             text(slide, x, 2.7, colw - 0.3, 0.3, str(ph.get("phase", "")).upper(), 12, "blu", bold=True)
             icon_chip(slide, x, 3.2, 0.8, accent, ph.get("icon"), self.warn)
-            text(slide, x, 4.3, colw - 0.3, 0.7, ph.get("label", ""), 18, "ink", FONT_TITLE, bold=True,
-                 min_size=12, spacing=1.05)
-            text(slide, x, 5.1, colw - 0.3, 1.5, ph.get("description", ""), 14, "gray", min_size=10)
+            text(slide, x, 4.3, colw - 0.3, 0.7, ph.get("label", ""), t_size, "ink", FONT_TITLE, bold=True,
+                 spacing=1.05)
+            text(slide, x, 5.1, colw - 0.3, 1.5, ph.get("description", ""), d_size, "gray")
         return slide
 
     def split(self, s):
@@ -613,6 +644,8 @@ class Deck:
         gap = 0.2
         bw = (CW - (n - 1) * gap) / n
         defaults = ["search", "bulb", "gear", "check", "star"]
+        t_size = shared_size([it.get("title", "") for it in items], bw - 0.5, 0.8, 18, 12, True, True, 1.1)
+        d_size = shared_size([it.get("description", "") for it in items], bw - 0.5, 1.5, 14, 10)
         for i, it in enumerate(items):
             fill = ACCENT_CYCLE[i % 3]
             fg = on_color(fill)
@@ -625,9 +658,9 @@ class Deck:
                                          Inches(CONTENT_TOP + 0.4), Inches(0.4), Inches(0.4))
             else:
                 self.warn(f"unknown icon '{name}' (valid: {', '.join(ICON_NAMES)})")
-            text(slide, x + 0.25, CONTENT_TOP + 1.2, bw - 0.5, 0.8, it.get("title", ""), 18, fg, FONT_TITLE,
-                 bold=True, min_size=12, spacing=1.05)
-            text(slide, x + 0.25, CONTENT_TOP + 2.05, bw - 0.5, 1.5, it.get("description", ""), 14, fg, min_size=10)
+            text(slide, x + 0.25, CONTENT_TOP + 1.2, bw - 0.5, 0.8, it.get("title", ""), t_size, fg, FONT_TITLE,
+                 bold=True, spacing=1.05)
+            text(slide, x + 0.25, CONTENT_TOP + 2.05, bw - 0.5, 1.5, it.get("description", ""), d_size, fg)
         return slide
 
     def closing(self, s):
