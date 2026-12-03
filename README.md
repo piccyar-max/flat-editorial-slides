@@ -93,6 +93,10 @@ requirements.txt
 LICENSE
 ```
 
+## Acknowledgements
+
+Built with [python-pptx](https://github.com/scanny/python-pptx) and [Pillow](https://github.com/python-pillow/Pillow). Typefaces: [Sora](https://fonts.google.com/specimen/Sora) and [Work Sans](https://fonts.google.com/specimen/Work+Sans), both under the SIL Open Font License.
+
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
