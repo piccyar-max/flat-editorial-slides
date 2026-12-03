@@ -2,7 +2,7 @@
 
 Generate a 16:9 `.pptx` deck from a JSON outline. The layout code is fixed, so the same outline always produces the same deck, and the design rules (palette, fonts, accent cycle, text contrast) are enforced by the script instead of being left to the person or the model writing the content.
 
-![All 17 slides of the demo deck](examples/preview.png)
+![All 23 slides of the demo deck](examples/preview.png)
 
 The demo deck above is generated from [`examples/demo.json`](examples/demo.json); the resulting file is [`examples/demo.pptx`](examples/demo.pptx).
 

@@ -1,65 +1,29 @@
 {
-  "presentation_title": "Presentazione aziendale: esempio",
-  "author": "Autore di esempio",
+  "presentation_title": "How companies integrate AI",
+  "author": "Example author",
   "slides": [
-    {"type": "cover", "title": "Strategia digitale 2027", "subtitle": "Obiettivi, processo e risultati attesi"},
-    {"type": "toc", "title": "Indice", "sections": [
-      {"number": "01", "title": "Contesto", "description": "Dove siamo oggi"},
-      {"number": "02", "title": "Obiettivi", "description": "Cosa vogliamo ottenere"},
-      {"number": "03", "title": "Metodo", "description": "Come lavoriamo"},
-      {"number": "04", "title": "Piano", "description": "Tempi e fasi"},
-      {"number": "05", "title": "Risultati", "description": "Numeri attesi"},
-      {"number": "06", "title": "Prossimi passi", "description": "Cosa succede dopo"}
-    ]},
-    {"type": "section", "number": "01", "title": "Contesto", "subtitle": "Il punto di partenza"},
-    {"type": "body", "eyebrow": "Sintesi", "title": "Una situazione chiara", "content": "Questo testo di esempio occupa una sola colonna. Serve a verificare che il paragrafo vada a capo correttamente e che la dimensione del carattere resti leggibile anche con più righe.", "notes": "Le note del relatore sono opzionali: qui si vede come compaiono."},
-    {"type": "body", "title": "Due colonne a confronto", "content": ["Colonna sinistra: punti di forza dell'attuale organizzazione, descritti in modo discorsivo.", "Colonna destra: aree da migliorare, con lo stesso peso visivo della colonna sinistra."]},
-    {"type": "list", "title": "Quattro priorità", "subtitle": "In ordine di impatto", "items": ["Semplificare il percorso di acquisto", "Unificare i dati dei clienti in un unico archivio", "Automatizzare i report settimanali", "Formare il team sui nuovi strumenti"]},
-    {"type": "cards", "title": "Tre aree di lavoro", "items": [
-      {"title": "Strategia", "description": "Definire obiettivi misurabili e priorità condivise con il team.", "icon": "bulb"},
-      {"title": "Processo", "description": "Descrivere i passaggi e assegnare una responsabilità a ciascuno.", "icon": "gear"},
-      {"title": "Misura", "description": "Scegliere pochi indicatori e controllarli ogni settimana.", "icon": "chart"}
-    ]},
-    {"type": "grid_5", "title": "Strumenti e competenze", "items": [
-      {"title": "Analisi", "description": "Lettura dei dati", "icon": "search"},
-      {"title": "Contenuti", "description": "Testi e immagini", "icon": "star"},
-      {"title": "Persone", "description": "Gestione del team", "icon": "user"},
-      {"title": "Qualità", "description": "Controlli prima del rilascio", "icon": "check"},
-      {"title": "Clienti", "description": "Ascolto e supporto", "icon": "heart"},
-      {"title": "Business", "description": "Obiettivi e budget", "icon": "briefcase"}
-    ]},
-    {"type": "quote", "quote": "Un sistema semplice che tutti rispettano vale più di uno perfetto che nessuno usa.", "attribution": "Frase di esempio"},
-    {"type": "timeline", "title": "Calendario", "events": [
-      {"label": "Gennaio", "description": "Analisi della situazione di partenza"},
-      {"label": "Marzo", "description": "Prima versione del nuovo processo"},
-      {"label": "Giugno", "description": "Verifica dei risultati intermedi"},
-      {"label": "Settembre", "description": "Estensione a tutto il team"}
-    ]},
-    {"type": "table", "title": "Confronto tra le opzioni", "subtitle": "Valutazione sintetica", "headers": ["Opzione", "Costo", "Tempi", "Rischio"], "rows": [
-      ["A. Interna", "Basso", "6 mesi", "Medio"],
-      ["B. Con fornitore", "Alto", "3 mesi", "Basso"],
-      ["C. Mista", "Medio", "4 mesi", "Basso"]
-    ]},
-    {"type": "chart", "title": "Andamento dei risultati", "subtitle": "Segnaposto: il grafico va inserito a mano"},
-    {"type": "roadmap", "title": "Roadmap", "phases": [
-      {"phase": "Fase 1", "label": "Analisi", "description": "Raccolta dei dati e interviste", "icon": "search"},
-      {"phase": "Fase 2", "label": "Progetto", "description": "Scelta delle soluzioni", "icon": "bulb"},
-      {"phase": "Fase 3", "label": "Rilascio", "description": "Messa in uso e formazione", "icon": "gear"},
-      {"phase": "Fase 4", "label": "Verifica", "description": "Controllo dei risultati", "icon": "check"}
-    ]},
-    {"type": "split", "title": "Testo e immagine", "content": "Senza un'immagine il riquadro mostra un segnaposto a tinta unita. Con un file indicato nel campo image, l'immagine viene ritagliata per riempire il riquadro.", "image_side": "left", "image_alt": "foto del team"},
-    {"type": "stats", "title": "Numeri chiave", "items": [
-      {"value": "3", "caption": "aree di lavoro"},
-      {"value": "12", "caption": "mesi di piano"},
-      {"value": "4", "caption": "fasi di rilascio"},
-      {"value": "1", "caption": "responsabile per fase"}
-    ]},
-    {"type": "process", "title": "Come lavoriamo", "items": [
-      {"title": "Ascolto", "description": "Raccogliamo richieste e vincoli", "icon": "search"},
-      {"title": "Idea", "description": "Proponiamo due o tre soluzioni", "icon": "bulb"},
-      {"title": "Costruzione", "description": "Realizziamo la soluzione scelta", "icon": "gear"},
-      {"title": "Controllo", "description": "Verifichiamo prima della consegna", "icon": "check"}
-    ]},
-    {"type": "closing", "title": "Grazie!", "contact": {"email": "nome@esempio.it", "phone": "+39 000 000 0000", "website": "www.esempio.it"}}
+    {"type": "cover", "title": "How companies integrate AI", "subtitle": "Four levels, from a bare model to agentic flows"},
+    {"type": "toc", "sections": [{"number": "01", "title": "The four levels", "description": "From a chat to live systems"}, {"number": "02", "title": "Skills in practice", "description": "Codified know-how"}, {"number": "03", "title": "Adoption order", "description": "What to set up first"}, {"number": "04", "title": "Prompting models", "description": "RCTF, CoT, ReAct"}, {"number": "05", "title": "Can and cannot", "description": "Honest limits"}]},
+    {"type": "section", "number": "01", "title": "The four levels", "subtitle": "How far a company actually integrates AI"},
+    {"type": "roadmap", "title": "Four levels of integration", "phases": [{"phase": "Level 1", "label": "Naked model", "description": "A generic chat, no company context, no memory", "icon": "search"}, {"phase": "Level 2", "label": "Projects", "description": "A workspace with its own knowledge base", "icon": "briefcase"}, {"phase": "Level 3", "label": "Skills", "description": "A packaged procedure, same result every time", "icon": "gear"}, {"phase": "Level 4", "label": "Agentic flows", "description": "Claude acts on CRM, email and Drive via MCP", "icon": "chart"}], "notes": "Speaker notes are optional: this shows where they appear."},
+    {"type": "body", "eyebrow": "The key distinction", "title": "Project or skill?", "content": ["A project is what Claude knows: brand guidelines, tone of voice, product data and past chats, read again every time you open a conversation inside it.", "A skill is how Claude does it: a folder with Markdown instructions and, optionally, scripts. It packages a workflow so the hundredth result matches the first."]},
+    {"type": "quote", "quote": "A project is what it knows, a skill is how it does it.", "attribution": "Rule of thumb"},
+    {"type": "section", "number": "02", "title": "Skills in practice", "subtitle": "Codified know-how, not improvisation"},
+    {"type": "body", "eyebrow": "An analogy", "title": "The goldfish assistant", "content": "Imagine a brilliant assistant with the memory of a goldfish. Every morning they arrive and don't remember how you do things: that the logo goes top right, that your boss hates pie charts, that slides only use two colours. A skill is the instruction sheet you leave on their desk. They read it only when needed, when you ask for a presentation and not for a carbonara recipe, and they apply it without you explaining everything again."},
+    {"type": "grid_5", "title": "Where skills pay off", "items": [{"title": "Visual identity", "description": "Brand colours, fonts, rules", "icon": "star"}, {"title": "Recurring documents", "description": "Minutes, quotes, reports", "icon": "briefcase"}, {"title": "Tone of voice", "description": "How the brand speaks", "icon": "heart"}, {"title": "Review procedures", "description": "Same checklist every time", "icon": "check"}, {"title": "Article QA", "description": "Meta, alt text, headings", "icon": "search"}, {"title": "Contract review", "description": "Clauses and red flags", "icon": "bulb"}, {"title": "Client onboarding", "description": "Same questions, nothing forgotten", "icon": "user"}, {"title": "Monthly report", "description": "Layout fixed, numbers yours", "icon": "chart"}]},
+    {"type": "table", "title": "Chat, project, skill or agent?", "subtitle": "Pick the lightest tool that does the job", "headers": ["Tool", "Best for", "Keeps context", "Touches live data"], "rows": [["Chat", "One-off tasks", "No", "No"], ["Project", "Recurring work, same client", "Yes", "No"], ["Skill", "Identical structure every time", "Procedure only", "No"], ["Agentic flow", "Acting on CRM, email, Drive", "Via connectors", "Yes"]]},
+    {"type": "section", "number": "03", "title": "Adoption order", "subtitle": "First verify, then hand over the keys"},
+    {"type": "timeline", "title": "A typical rollout", "events": [{"label": "Month 1", "description": "Set up a project with brand and context"}, {"label": "Month 2", "description": "Write the first skill for a recurring task"}, {"label": "Month 4", "description": "Connect live data through MCP"}, {"label": "Month 6", "description": "Review results before adding agents"}]},
+    {"type": "process", "title": "How a company integrates, in order", "items": [{"title": "Project", "description": "Upload brand, data and context", "icon": "briefcase"}, {"title": "Skill", "description": "Codify the tasks done differently every time", "icon": "gear"}, {"title": "Connectors", "description": "Let the skill touch live data via MCP", "icon": "search"}, {"title": "Autonomous agents", "description": "Multi-step work with less supervision, last", "icon": "check"}]},
+    {"type": "body", "title": "Why the order matters", "content": "It is not a technical requirement: a connector runs even without a skill. It is about risk. A mistake in a sandbox costs a file to redo. A mistake in a live system costs an email actually delivered to a real client."},
+    {"type": "split", "title": "A project in practice", "content": "A Client X SEO project holds the guidelines, traffic history and tone of voice, so a meta description never starts from scratch.", "image_alt": "workspace screenshot", "image_side": "right"},
+    {"type": "chart", "title": "Adoption over time", "subtitle": "Placeholder: the chart is added by hand"},
+    {"type": "section", "number": "04", "title": "Prompting models", "subtitle": "Three ways to avoid generic answers"},
+    {"type": "cards", "title": "Three prompting models", "items": [{"title": "RCTF", "description": "Role, Context, Task, Format: a structure that turns a vague request into a precise brief.", "icon": "check"}, {"title": "Chain-of-Thought", "description": "Ask the model to reason step by step and show its logic before the answer.", "icon": "bulb"}, {"title": "ReAct", "description": "Reasoning plus action: think, use a tool such as web search, observe, then conclude.", "icon": "search"}]},
+    {"type": "section", "number": "05", "title": "Can and cannot", "subtitle": "What to expect natively"},
+    {"type": "grid_5", "title": "What Claude can do", "items": [{"title": "Write and edit", "description": "Write and edit text: copy, emails, reports, documentation", "icon": "star"}, {"title": "Analyse", "description": "Analyse documents, contracts and spreadsheets", "icon": "search"}, {"title": "Create files", "description": "Create Word, Excel, PowerPoint and PDF files", "icon": "briefcase"}, {"title": "Code", "description": "Write and debug code", "icon": "gear"}, {"title": "Act via MCP", "description": "Act on CRM, Gmail and Drive through MCP connectors", "icon": "chart"}, {"title": "Research", "description": "Research the web with cited sources", "icon": "check"}]},
+    {"type": "list", "title": "What it cannot do natively", "items": ["Generate photorealistic images", "Remember what happened in tools it is not connected to", "Access a system without a connector", "Guarantee up-to-date data without search"]},
+    {"type": "stats", "title": "The lesson in numbers", "items": [{"value": "4", "caption": "levels of integration"}, {"value": "1", "caption": "SKILL.md file per skill"}, {"value": "3", "caption": "prompting models"}, {"value": "0", "caption": "lines of code needed to write a skill"}]},
+    {"type": "closing", "contact": {"email": "hello@example.com", "website": "www.example.com"}}
   ]
 }
