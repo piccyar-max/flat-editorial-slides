@@ -47,7 +47,7 @@ Mistakes fail loudly and name the slide, for example `error: slide 3: 'list' sli
 | Gray | `#414248` | secondary text |
 | Gray light | `#ECE7DD` | borders, zebra stripes |
 
-Titles are set in Sora Bold, body text in Work Sans. The palette was taken from a reference image supplied by the author.
+Titles are set in Sora Bold, body text in Work Sans. The palette was defined for this project.
 
 ### Rules the script enforces
 
